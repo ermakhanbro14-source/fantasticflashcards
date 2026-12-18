@@ -25,12 +25,20 @@ jobs:
 
       - name: Install Android SDK
         run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
-
+      
+    
       - name: Extract project
+        shell: bash
         run: |
-          ZIP_FILE=$(find . -maxdepth 1 -name '*.zip' | head -n 1)
+          ZIP_FILE=$(find . -type f -iname '*.zip' | head -n 1)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ZIP file not found!"
+            find . -maxdepth 4 -type f
+            exit 1
+          fi
           mkdir extracted
           unzip "$ZIP_FILE" -d extracted
+
 
       - name: Build APK
         run: |
